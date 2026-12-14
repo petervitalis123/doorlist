@@ -120,7 +120,7 @@ select.sort option{background:var(--surface)}
 .poster.wide{aspect-ratio:16/8;border-radius:24px;padding:24px}
 .poster::before{content:"";position:absolute;inset:-60px;opacity:.28;mix-blend-mode:overlay;animation:drift 14s linear infinite}
 .poster.p-Parties::before{background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/30px 30px}
-.poster.p-Concerts::before{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 18px)}
+.poster.p-Shows::before{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 18px)}
 .poster.p-Conferences::before{background:linear-gradient(#fff 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#fff 1px,transparent 1px) 0 0/30px 30px}
 .poster.p-Workshops::before{background:repeating-linear-gradient(135deg,#fff 0 3px,transparent 3px 16px)}
 @keyframes drift{to{transform:translate(30px,30px)}}
@@ -539,12 +539,11 @@ footer{position:relative;z-index:1;border-top:2px solid var(--line);padding:22px
       <a href="#cart" id="nav-cart" aria-label="Cart"><svg class="ic"><use href="#i-cart"/></svg><span class="count" id="cartcount" hidden>0</span></a>
     </nav>
   </header>
-  <nav class="sections" aria-label="Sections"><a href="#events" id="sec-events">Events</a><a href="#pageantry" id="sec-pageantry">Pageantry</a><a href="#vote" id="sec-vote">Voting</a><a href="#vendors" id="sec-vendors">Vendors</a></nav>
   <main id="app" aria-live="polite"></main>
   <footer>
     <span id="foot">Doorlist prototype. Test mode: no payments are taken. Data stays on this device.</span>
     <span>Try promo code DOOR10 at checkout.</span>
-    <nav class="flinks" aria-label="Help and policies"><a href="#help">Help</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund-policy">Refunds</a><a href="#my-updates">Update choices</a><a href="#staff">Door staff sign-in</a><a href="#report" id="rpt-link">Report a problem</a></nav>
+    <nav class="flinks" aria-label="Help and policies"><a href="#help">Help</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refund-policy">Refunds</a><a href="#staff">Door staff sign-in</a><a href="#report" id="rpt-link">Report a problem</a></nav>
   </footer>
 </div>
 <div id="bar"></div>
@@ -564,11 +563,11 @@ var EVENTS=[
  blurb:"Brunch plates, spritzes and a long afternoon of soul and disco on the lawn. Lawn games are free, the dance floor is under the string lights.",
  sched:[["2:00 PM","Gates and brunch service"],["3:30 PM","Vinyl set on the lawn"],["6:00 PM","Dance floor goes 21+"],["9:00 PM","Close"]],
  tiers:[{id:"ga",name:"Lawn pass",price:12,cap:250,sold:96,note:"Entry and lawn games"},{id:"brunch",name:"Lawn + brunch plate",price:28,cap:120,sold:80,note:"Entry and one brunch plate"}]},
-{id:"harbor-lights",title:"Harbor Lights Festival",cat:"Concerts",emo:"🎡",date:"2026-11-28T17:00",venue:"Pier 9 Grounds",area:"Waterfront",age:"All ages",c:["#27e0ff","#4b2cff"],
+{id:"harbor-lights",title:"Harbor Lights Festival",cat:"Shows",emo:"🎡",date:"2026-11-28T17:00",venue:"Pier 9 Grounds",area:"Waterfront",age:"All ages",c:["#27e0ff","#4b2cff"],
  blurb:"Two stages, eleven acts and a night market on the pier. Sets run from golden hour until the harbor lights switch off at midnight.",
  sched:[["5:00 PM","Gates and night market"],["6:00 PM","Stage B opens"],["8:30 PM","Main stage headliner"],["11:30 PM","Closing fireworks"]],
  tiers:[{id:"ga",name:"General admission",price:35,cap:2000,sold:1480,note:"Standing, both stages"},{id:"vip",name:"VIP terrace",price:95,cap:250,sold:231,note:"Raised terrace, bar, private restrooms"},{id:"early",name:"Early bird",price:25,cap:300,sold:300,note:"Sold out"}]},
-{id:"midnight-strings",title:"Midnight Strings",cat:"Concerts",emo:"🎻",date:"2026-12-04T20:00",venue:"Alder Hall",area:"Old Town",age:"All ages",c:["#8a5cff","#1d0f63"],
+{id:"midnight-strings",title:"Midnight Strings",cat:"Shows",emo:"🎻",date:"2026-12-04T20:00",venue:"Alder Hall",area:"Old Town",age:"All ages",c:["#8a5cff","#1d0f63"],
  blurb:"A string quartet and a live electronic set share one stage for a single evening, seated and unamplified until the second half.",
  sched:[["7:15 PM","Doors"],["8:00 PM","Quartet, first half"],["9:00 PM","Interval"],["9:20 PM","Electronic set with quartet"]],
  tiers:[{id:"bal",name:"Balcony",price:30,cap:140,sold:110,note:"Unreserved seating"},{id:"stall",name:"Stalls",price:55,cap:200,sold:190,note:"Reserved seat, rows A to M"},{id:"front",name:"Front row",price:90,cap:24,sold:19,note:"Reserved seat, row A"}]},
@@ -588,7 +587,7 @@ var EVENTS=[
  blurb:"Black tie optional, dance floor mandatory. Live band until midnight, countdown on the main stage, a DJ until 3 AM and a midnight toast.",
  sched:[["9:00 PM","Doors and welcome drink"],["10:00 PM","Live band"],["12:00 AM","Countdown and toast"],["12:30 AM","DJ until 3 AM"]],
  tiers:[{id:"ga",name:"Ballroom entry",price:85,cap:500,sold:262,note:"Welcome drink and midnight toast"},{id:"vip",name:"Balcony lounge",price:180,cap:80,sold:49,note:"Seated lounge, canapes, open bar"}]},
-{id:"stand-up-night",title:"Late Show: Stand-Up Night",cat:"Concerts",emo:"🎤",date:"2026-11-27T20:30",venue:"The Lantern Room",area:"Eastside",age:"18+",c:["#ff8a2b","#b3157a"],
+{id:"stand-up-night",title:"Late Show: Stand-Up Night",cat:"Shows",emo:"🎤",date:"2026-11-27T20:30",venue:"The Lantern Room",area:"Eastside",age:"18+",c:["#ff8a2b","#b3157a"],
  blurb:"Six comics, one host and a two-drink minimum you will not regret. Seating is first come, first served.",
  sched:[["8:00 PM","Doors"],["8:30 PM","Show starts"],["10:15 PM","Show ends"]],
  tiers:[{id:"ga",name:"Standard seat",price:18,cap:120,sold:77,note:"Two-drink minimum"},{id:"front",name:"Front tables",price:32,cap:30,sold:26,note:"Closest tables, drinks included"}]},
@@ -605,8 +604,8 @@ var EVENTS=[
  sched:[["4:00 PM","Doors"],["4:15 PM","Lecture"],["5:15 PM","Open Q&A"],["6:00 PM","Meet the speaker"]],
  tiers:[{id:"stu",name:"Student",price:0,cap:200,sold:118,note:"Student ID at the door"},{id:"guest",name:"Guest",price:8,cap:50,sold:12,note:"Open to the public"}]}
 ];
-var CATS=["All","Parties","Concerts","Conferences","Workshops"];
-var CATM={All:{ic:"sparkles",c:"--cyan",g:"#7c5cf0",h:"transparent"},Parties:{ic:"glass",c:"--cyan",g:"#7c5cf0",h:"transparent"},Concerts:{ic:"music",c:"--cyan",g:"#7c5cf0",h:"transparent"},Conferences:{ic:"mic",c:"--cyan",g:"#7c5cf0",h:"transparent"},Workshops:{ic:"bulb",c:"--cyan",g:"#7c5cf0",h:"transparent"},Secret:{ic:"lock",c:"--cyan",g:"#7c5cf0",h:"transparent"}};
+var CATS=["All","Parties","Shows","Pageantry","Award nights","Conferences","Workshops"];
+var CATM={All:{ic:"sparkles",c:"--cyan",g:"#7c5cf0",h:"transparent"},Parties:{ic:"glass",c:"--cyan",g:"#7c5cf0",h:"transparent"},Shows:{ic:"music",c:"--cyan",g:"#7c5cf0",h:"transparent"},Concerts:{ic:"music",c:"--cyan",g:"#7c5cf0",h:"transparent"},Pageantry:{ic:"sparkles",c:"--cyan",g:"#7c5cf0",h:"transparent"},"Award nights":{ic:"heart",c:"--cyan",g:"#7c5cf0",h:"transparent"},Conferences:{ic:"mic",c:"--cyan",g:"#7c5cf0",h:"transparent"},Workshops:{ic:"bulb",c:"--cyan",g:"#7c5cf0",h:"transparent"},Secret:{ic:"lock",c:"--cyan",g:"#7c5cf0",h:"transparent"}};
 var TIERIC={vip:"sparkles",front:"sparkles",tbl:"glass",brunch:"glass",free:"heart",stu:"bulb",grp:"users",std:"ticket",early:"bolt"};
 var KEY="doorlist.v1", MAXQ=8, FEE=0.08;
 var NEON=["#7c5cf0","#a68cff","#e8b88a","#f3f1f8","#5a46b8"];
@@ -719,7 +718,7 @@ function imgField(){
 }
 function posterHTML(ev,cls,extra){
   var im=imgSrc(ev);
-  return '<div class="poster p-'+esc(ev.cat)+' '+(cls||"")+(im?" hasimg":"")+'" style="--c1:'+ev.c[0]+';--c2:'+ev.c[1]+'">'+(im?'<img class="pimg" alt="" src="'+esc(im)+'" style="object-position:'+imgPosCss(ev)+'">':"")+'<span class="emo" aria-hidden="true">'+ev.emo+'</span>'+(extra||"")+'<div class="pt">'+esc(ev.title)+'</div></div>';
+  return '<div class="poster p-'+esc(String(ev.cat).replace(/\s/g,""))+' '+(cls||"")+(im?" hasimg":"")+'" style="--c1:'+ev.c[0]+';--c2:'+ev.c[1]+'">'+(im?'<img class="pimg" alt="" src="'+esc(im)+'" style="object-position:'+imgPosCss(ev)+'">':"")+'<span class="emo" aria-hidden="true">'+ev.emo+'</span>'+(extra||"")+'<div class="pt">'+esc(ev.title)+'</div></div>';
 }
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show")},2300)}
 
@@ -768,19 +767,16 @@ function route(){
   if(h==="tickets")return{name:"tickets"};
   if(h==="host"||h.indexOf("host-")===0)return{name:"host",sub:h.slice(5)};
   if(h.indexOf("by-")===0)return{name:"by",id:h.slice(3)};
-  if(h==="vote")return{name:"votes"};
-  if(h==="pageantry")return{name:"pageantry"};
-  if(h==="vendors")return{name:"vendors"};
-  if(h==="vendors-me")return{name:"vendorme"};
-  if(h.indexOf("vendor-")===0)return{name:"vendor",id:h.slice(7)};
-  var tm=h.match(/^events-(parties|concerts|conferences|workshops)$/);if(tm)return{name:"events",cat:tm[1].charAt(0).toUpperCase()+tm[1].slice(1)};
+  if(h==="vote"||h==="votes")return{name:"events",cat:"Award nights"};
+  if(h==="pageantry")return{name:"events",cat:"Pageantry"};
+  if(h==="vendors"||h==="vendors-me"||h.indexOf("vendor-")===0)return{name:"events"};
+  var tm=h.match(/^events-(parties|shows|concerts|pageantry|award-nights|conferences|workshops)$/);if(tm){var CM={parties:"Parties",shows:"Shows",concerts:"Shows",pageantry:"Pageantry","award-nights":"Award nights",conferences:"Conferences",workshops:"Workshops"};return{name:"events",cat:CM[tm[1]]}}
   if(h.indexOf("vote-")===0)return{name:"contest",id:h.slice(5)};
   if(h===""||h==="home")return{name:"home"};
   if(h.indexOf("go-")===0)return{name:"go",id:h.slice(3)};
   if(h==="help")return{name:"help"};
   if(h==="terms"||h==="privacy")return{name:"legal",id:h};
   if(h==="refund-policy")return{name:"legal",id:"refunds"};
-  if(h==="my-updates")return{name:"optins"};
   if(h==="report")return{name:"report"};
   if(h==="staff")return{name:"staffjoin",id:""};
   if(h.indexOf("staff-")===0)return{name:"staffjoin",id:h.slice(6)};
@@ -818,18 +814,12 @@ function render(){
   else if(r.name==="claim")viewClaim(r.id);
   else if(r.name==="by")viewBy(r.id);
   else if(r.name==="staffjoin")viewStaffJoin(r.id);
-  else if(r.name==="votes")ctListView("awards");
-  else if(r.name==="pageantry")ctListView("pageant");
   else if(r.name==="contest")viewContest(r.id);
   else if(r.name==="home")viewLanding();
   else if(r.name==="go")viewGo(r.id);
-  else if(r.name==="vendors")viewVendorList();
-  else if(r.name==="vendor")viewVendorProfile(r.id);
-  else if(r.name==="vendorme")viewVendorForm();
   else if(r.name==="help")viewHelp();
   else if(r.name==="legal")viewLegal(r.id);
   else if(r.name==="report")viewReport();
-  else if(r.name==="optins")viewOptins();
   else if(r.name==="order")viewOrder(r.id);
   else viewHome();
   if(r.name==="event")countView(EV(r.id));
@@ -842,18 +832,18 @@ function render(){
 /* ---- home ---- */
 function viewHome(){
   var chips=CATS.map(function(c){var m=CATM[c];return '<button class="chip" data-act="cat" data-v="'+c+'" style="--c:var('+m.c+')" aria-pressed="'+(filt.cat===c)+'">'+ic(m.ic)+c+'</button>'}).join("");
-  var TI={Parties:["Parties","House parties, rooftops, raves and campus nights."],Concerts:["Concerts","Live sets, shows and festivals."],Conferences:["Conferences","Talks, summits and meetups."],Workshops:["Workshops","Classes and hands-on sessions."]};
+  var TI={Parties:["Parties","House parties, rooftops, raves and campus nights."],Shows:["Shows","Live sets, concerts, comedy and festivals."],Pageantry:["Pageantry","Pageants where the crowd votes for the winner."],"Award nights":["Award nights","Celebrate the best of the year, with voting built in."],Conferences:["Conferences","Talks, summits and meetups."],Workshops:["Workshops","Classes and hands-on sessions."]};
   var heroOrType=TI[filt.cat]?'<section class="typehead"><p class="eyebrow">Events</p><h1>'+TI[filt.cat][0]+'</h1><p>'+TI[filt.cat][1]+'</p></section>':null;
   app.innerHTML=
    (heroOrType||'<section class="hero"><p class="eyebrow rise" style="--i:0">Tickets for the next six weeks</p>'+
    '<h1><span class="w" style="--i:1">Get</span><span class="w" style="--i:2">on</span><span class="w" style="--i:3">the</span><span class="w" style="--i:4">list.</span></h1>'+
-   '<p class="lead rise" style="--i:5">House parties, raves, campus events and conferences. Some locations stay secret until the day. Grab a ticket and flash the QR code at the door.</p>'+
+   '<p class="lead rise" style="--i:5">Parties, shows, pageants and award nights. Some locations stay secret until the day. Grab a ticket and flash the QR code at the door.</p>'+
    '<div class="cluster" aria-hidden="true">'+
      sticker("Selling fast","--orange",6,"flame","fire big float")+sticker("DOOR10 · 10% off","--lime",-5,"sparkles","big float")+sticker("Free workshop","--cyan",4,"heart","big float")+sticker("Test mode checkout","--pink",-4,"lock","big float")+
    '</div></section>')+
    '<div class="toolbar"><div class="searchbox">'+ic("search")+'<input class="search" id="q" type="search" placeholder="Search events or venues" aria-label="Search events" value="'+esc(filt.q)+'"></div>'+
-   '<select class="sort" id="sort" aria-label="Sort events"><option value="date">Soonest first</option><option value="near">Nearest first</option><option value="price">Lowest price</option><option value="name">A to Z</option></select><button class="btn sm" data-act="following" aria-pressed="'+filt.fol+'">'+ic("heart")+' Following</button></div>'+
-   '<div class="nearbar" id="nearbar">'+nearBarHTML()+'</div><div class="chips" id="chips"><span class="hl still" id="hl"></span>'+chips+'</div><div id="gridnote" class="gridnote"></div><div id="grid"></div>';
+   '<select class="sort" id="sort" aria-label="Sort events"><option value="date">Soonest first</option><option value="price">Lowest price</option><option value="name">A to Z</option></select><button class="btn sm" data-act="following" aria-pressed="'+filt.fol+'">'+ic("heart")+' Following</button></div>'+
+   '<div class="chips" id="chips"><span class="hl still" id="hl"></span>'+chips+'</div><div id="gridnote" class="gridnote"></div><div id="grid"></div>';
   document.getElementById("sort").value=filt.sort;
   fillGrid();placeHL(true);
 }
@@ -879,7 +869,7 @@ function cardHTML(ev,i){
 function fillGrid(){
   var q=filt.q.trim().toLowerCase(),useNear=!!(filt.near&&st.loc),noLoc=0;
   var list=allEv().filter(function(ev){
-    if(filt.cat!=="All"&&ev.cat!==filt.cat)return false;
+    if(filt.cat!=="All"&&(ev.cat==="Concerts"?"Shows":ev.cat)!==filt.cat)return false;
     if(filt.fol&&st.follows.indexOf(ev.host)<0)return false;
     if(!whenOk(ev))return false;
     if(q&&(ev.title+" "+(ev.secret?"":ev.venue)+" "+ev.area+" "+ev.cat+(ev.secret?" secret":"")).toLowerCase().indexOf(q)<0)return false;
@@ -1094,26 +1084,25 @@ function vpFill(){
   var sb=document.getElementById("vsavedbtn");if(sb){sb.setAttribute("aria-pressed",vfilt.saved);sb.innerHTML=ic("heart")+" Saved ("+st.short.filter(function(i){return vpOf(i)}).length+")"}
 }
 function viewLanding(){
-  var now=Date.now(),evs=allEv().filter(function(e){return !e.cancelled&&dt(e).getTime()>=now}).sort(function(a,b){return dt(a)-dt(b)}),
-    pg=st.contests.filter(function(c){return !c.cancelled&&c.kind==="pageant"&&ctPhase(c)==="open"}).length,
-    aw=st.contests.filter(function(c){return !c.cancelled&&c.kind==="awards"&&ctPhase(c)==="open"}).length,vn=st.vprofs.length;
-  function door(href,icn,t,d,n,col){return '<a class="door" href="'+href+'" style="--c:'+col+'"><span class="ib">'+ic(icn)+'</span><h2>'+t+'</h2><p>'+d+'</p>'+(n?'<span class="n">'+n+'</span>':'')+'<span class="go">Open '+t+' <span aria-hidden="true">&rarr;</span></span></a>'}
+  var now=Date.now(),evs=allEv().filter(function(e){return !e.cancelled&&dt(e).getTime()>=now}).sort(function(a,b){return dt(a)-dt(b)});
+  function cnt(c){var n=evs.filter(function(e){return (e.cat==="Concerts"?"Shows":e.cat)===c}).length;return n?n+" coming up":""}
+  function door(href,icn,t,d,n,col){return '<a class="door" href="'+href+'" style="--c:'+col+'"><span class="ib">'+ic(icn)+'</span><h2>'+t+'</h2><p>'+d+'</p>'+(n?'<span class="n">'+n+'</span>':'')+'<span class="go">See '+t+' <span aria-hidden="true">&rarr;</span></span></a>'}
   function tool(icn,t,d){return '<div class="tool"><span class="ib">'+ic(icn)+'</span><div><b>'+t+'</b><span class="d">'+d+'</span></div></div>'}
-  app.innerHTML='<div class="land"><section class="lhero"><p class="eyebrow">Parties, awards, pageants and vendors</p><h1>Everything for your next big night.</h1><p class="lead">Buy tickets, vote for your favourites, and find the people who make an event happen. Or host your own, all in one place.</p>'+
+  app.innerHTML='<div class="land"><section class="lhero"><p class="eyebrow">Parties, shows, pageants and award nights</p><h1>Sell tickets. Let the right people in.</h1><p class="lead">Host your event, sell tickets, scan guests in at the door, and let the crowd vote for pageant winners and award picks.</p>'+
     '<div class="dash-btns"><a class="btn primary" href="#events">'+ic("ticket")+' Browse events</a><a class="btn" href="#host">'+ic("calendar")+' Host an event</a></div></section>'+
-    '<div class="doors">'+door("#events","ticket","Events","Parties, concerts, conferences and workshops.",evs.length?evs.length+" coming up":"","var(--pink)")+
-      door("#pageantry","sparkles","Pageantry","Meet the contestants and back your favourite.",pg?pg+" open now":"","var(--orange)")+
-      door("#vote","heart","Voting","Awards and polls. Free daily votes, or buy a bundle.",aw?aw+" open now":"","var(--cyan)")+
-      door("#vendors","users","Vendors","Photographers, caterers, DJs, stage crews and more.",vn?vn+" vendor"+(vn===1?"":"s"):"","var(--lime)")+'</div>'+
+    '<div class="doors">'+door("#events-parties","glass","Parties","House parties, rooftops, raves and campus nights.",cnt("Parties"),"var(--pink)")+
+      door("#events-shows","music","Shows","Live sets, concerts, comedy and festivals.",cnt("Shows"),"var(--cyan)")+
+      door("#events-pageantry","sparkles","Pageantry","Meet the contestants and vote for your favourite.",cnt("Pageantry"),"var(--orange)")+
+      door("#events-award-nights","heart","Award nights","Nominees, votes and winners, all in one night.",cnt("Award nights"),"var(--lime)")+'</div>'+
     (evs.length?'<section class="lsec"><h2 class="t">Coming up</h2><p class="s">The next events on Doorlist.</p><div class="grid">'+evs.slice(0,3).map(cardHTML).join("")+'</div><p style="margin:14px 0 0"><a class="btn" href="#events">See all events</a></p></section>':'')+
-    '<section class="lsec"><h2 class="t">Everything to plan your event</h2><p class="s">Hosts get the whole toolkit, from the first ticket to the final payout.</p><div class="tools">'+
-      tool("ticket","Tickets and promo codes","Sell tiers, run a waitlist and give out discount codes.")+
-      tool("heart","Awards and pageants","Add a poll to your event, or run a full pageant with rounds and judges.")+
-      tool("users","Vendor spaces","Open spots for food, drinks and more. Approve vendors or let them pay in.")+
-      tool("search","Vendor marketplace","Search photographers, lighting, stages and generators, then save a shortlist.")+
-      tool("check","Door staff check-in","Give helpers a code and scan guests in together.")+
-      tool("bolt","Payouts","Withdraw ticket, vote and vendor earnings to your bank.")+'</div>'+
-    '<div class="dash-btns"><a class="btn primary" href="#host-new">'+ic("plus")+' Create an event</a><a class="btn" href="#vendors">'+ic("users")+' Find vendors</a></div></section></div>';
+    '<section class="lsec"><h2 class="t">Everything you need to run the night</h2><p class="s">Pick the kind of event and Doorlist sets up the rest.</p><div class="tools">'+
+      tool("ticket","Tickets and promo codes","Sell ticket tiers, run a waitlist and give out discount codes.")+
+      tool("lock","Secret events","Keep the address hidden until the day. Guests get it once it unlocks.")+
+      tool("check","Door check-in","Give helpers a code and scan guests in together.")+
+      tool("heart","Pageants and award nights","Voting is built in. Add rounds, judges, free votes or paid bundles.")+
+      tool("share","Short links and QR codes","Share your event on WhatsApp or print a QR code for your flyer.")+
+      tool("bolt","Payouts","Withdraw your ticket and vote earnings to your bank.")+'</div>'+
+    '<div class="dash-btns"><a class="btn primary" href="#host-new">'+ic("plus")+' Create an event</a></div></section></div>';
 }
 function viewVendorList(){
   var mine=vpMine();
@@ -1213,7 +1202,7 @@ function viewEvent(id){
     '<div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end"><button class="btn iconbtn fav" data-act="fav" aria-pressed="'+fav+'" aria-label="Save event">'+ic("heart")+'</button><button class="btn iconbtn" data-act="shareopen" data-k="event" data-id="'+esc(ev.id)+'" aria-label="Share this event or get its QR code" title="Share and QR code">'+ic("share")+'</button></div>'+
     '<div class="facts"><div class="fact"><span class="ib">'+ic("calendar")+'</span><div><b>When</b>'+esc(dLong(ev))+(countTxt(ev)?'<br><span class="cd">'+esc(countTxt(ev))+'</span>':"")+'</div></div><div class="fact"><span class="ib">'+ic(ev.secret?"eyeoff":"pin")+'</span><div><b>Where</b>'+esc(whereLine(ev))+(distTxt(ev)?'<br><span class="cd">'+esc(distTxt(ev))+'</span>':"")+'</div></div><div class="fact"><span class="ib">'+ic("users")+'</span><div><b>Age</b>'+esc(ev.age)+'</div></div></div>'+
     (ev.hostName?'<p class="eyebrow">Hosted by '+(hostLinkFor(ev)?'<a href="'+esc(hostLinkFor(ev))+'">'+esc(ev.hostName)+'</a>':esc(ev.hostName))+'</p>':"")+(ev.secret?'<div class="note-test">'+ic("lock")+' Secret location. Ticket holders get the exact address on '+esc(revealTxt(ev))+', shown on the ticket and in the confirmation email.</div>':"")+'<h2 style="font-size:20px;margin-bottom:8px">About</h2><p style="max-width:62ch;margin:0 0 26px;color:var(--muted);font-size:16px">'+esc(ev.blurb)+'</p>'+
-    evAwardsHTML(ev)+vendorsHTML(ev)+'<h2 style="font-size:20px">Running order</h2><ul class="sched">'+ev.sched.map(function(s){return '<li><time>'+esc(s[0])+'</time><span>'+esc(s[1])+'</span></li>'}).join("")+'</ul></div>'+
+    evAwardsHTML(ev)+'<h2 style="font-size:20px">Running order</h2><ul class="sched">'+ev.sched.map(function(s){return '<li><time>'+esc(s[0])+'</time><span>'+esc(s[1])+'</span></li>'}).join("")+'</ul></div>'+
     '<aside class="panel sticky"><h2>'+ic("ticket")+'Pick your tickets</h2>'+(ev.cancelled?'<p class="note-test">'+ic("x")+' This event was cancelled. Tickets are no longer on sale.</p>':inviteBox(ev,locked))+tiers+wlFormHTML(ev)+
     '<div style="margin-top:6px"><div class="sumline"><span>'+qty+' ticket'+(qty===1?"":"s")+'</span><b>'+money(sub)+'</b></div>'+
     '<button class="btn primary block addbtn" data-act="add" '+(qty?"":"disabled")+'>'+ic("cart")+' Add to cart</button>'+
@@ -1337,7 +1326,7 @@ function viewOrder(id){
   if(!o){app.innerHTML='<div class="empty">'+(dbOn&&!loadedOrd?'Loading your tickets. ':'We could not find that order. ')+'<a href="#tickets">See your tickets</a></div>';return}
   app.innerHTML='<div class="ok-head"><p class="eyebrow" style="color:var(--lime)">'+ic("check")+' Order confirmed · '+esc(o.id.toUpperCase())+'</p><h1>You\'re on the list!</h1></div>'+
     '<p style="color:var(--muted);max-width:60ch;font-size:16px">'+(o.total?money(o.total)+' paid in test mode. ':'Free order. ')+'A confirmation would be emailed to '+esc(o.email||lastEmail||"your email address")+' in a live version. Show the QR code on your phone at the door.'+(o.tickets.some(function(t){return (EV(t.evId)||{}).secret})?' For secret events your address unlocks on the ticket at reveal time and is emailed then too.':'')+'</p>'+
-    '<div class="tickets">'+o.tickets.map(function(tk,i){return ticketHTML(tk,o.name,i,true)}).join("")+'</div>'+shareHTML(o.shares)+optinHTML(o)+
+    '<div class="tickets">'+o.tickets.map(function(tk,i){return ticketHTML(tk,o.name,i,true)}).join("")+'</div>'+shareHTML(o.shares)+
     '<p style="margin-top:28px"><a class="btn lime" href="#events">'+ic("sparkles")+' Find more events</a></p>';
 }
 function updsOf(ev){return st.updates.filter(function(u){return u.evId===ev.id}).sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||b.ts-a.ts})}
@@ -1537,8 +1526,8 @@ function shareHTML(list){
 }
 
 /* ---- host ---- */
-var CATEMO={Parties:"🎉",Concerts:"🎶",Conferences:"🎤",Workshops:"🛠️"};
-var CATCOL={Parties:["#7c5cf0","#2a1a6b"],Concerts:["#6a4ce0","#1d1740"],Conferences:["#5a46b8","#16102e"],Workshops:["#8a6ae0","#241a4a"]};
+var CATEMO={Parties:"🎉",Shows:"🎶",Pageantry:"👑","Award nights":"🏆",Conferences:"🎤",Workshops:"🛠️"};
+var CATCOL={Parties:["#7c5cf0","#2a1a6b"],Shows:["#6a4ce0","#1d1740"],Pageantry:["#9a5cf0","#2a1458"],"Award nights":["#7a56e8","#1a1240"],Conferences:["#5a46b8","#16102e"],Workshops:["#8a6ae0","#241a4a"]};
 function r2(n){return Math.round(n*100)/100}
 function vsOf(ev){return ev&&ev.vendors&&ev.vendors.cats&&ev.vendors.cats.length?ev.vendors:null}
 function vaOf(evId){return st.vapps.filter(function(a){return a.evId===evId})}
@@ -1816,15 +1805,7 @@ async function geoFindBtn(){
   st2.textContent="Found "+r.label+". "+(secret?"This is a secret event, so only the general area is used. Your exact address is never put on the map.":"Guests searching near you will see this event.");
 }
 function extrasHTML(b){
-  var rows="";
-  for(var i=1;i<=3;i++)rows+='<div class="trow"><div class="field"><label>Ticket '+i+'</label><label class="chk" for="ft-s'+i+'"><input type="checkbox" id="ft-s'+i+'"> Students only</label></div><div class="field"><label for="ft-ss'+i+'">On sale from</label><input id="ft-ss'+i+'" type="datetime-local"></div><div class="field"><label for="ft-pw'+i+'">Presale code</label><input id="ft-pw'+i+'" maxlength="20" autocomplete="off" style="text-transform:uppercase" placeholder="Optional"></div></div>';
-  return '<details class="extras" id="extras"'+(b&&hasExtras(b)?" open":"")+'><summary>'+ic("sparkles")+' More options: short link, map, limits, student tickets, presale</summary>'+
-    '<div class="field"><label for="fe-slug">Short link name (optional)</label><input id="fe-slug" maxlength="30" autocomplete="off" placeholder="rooftop-night"><p class="fine slughint" id="slughint" style="margin:6px 0 0"></p></div>'+
-    '<div class="field"><label>Place on the map</label><div><button class="btn sm" type="button" data-act="geofind">'+ic("pin")+' Find this place</button></div><p class="fine" id="geostat" style="margin:6px 0 0">Used for the Near me search. If you skip this, we look it up when you publish.</p></div>'+
-    '<div class="field"><label for="fe-pp">Tickets per person (optional)</label><input id="fe-pp" type="number" min="1" max="50" step="1" inputmode="numeric" placeholder="No limit"><p class="fine" style="margin:6px 0 0">Applies to each buyer on this device and each email address.</p></div>'+
-    '<div class="field"><label for="fe-sd">School email endings for student tickets</label><input id="fe-sd" maxlength="120" autocomplete="off" placeholder=".edu, .edu.ng, .ac.uk, .edu.gh, .ac.za"><p class="fine" style="margin:6px 0 0">Leave empty to use the five endings above. Students show their student ID at the door.</p></div>'+
-    '<p class="lab" style="margin:12px 0 8px">Per ticket type</p>'+rows+
-    '<p class="fine">These rules are checked in the guest\'s browser. They stop casual misuse, not a determined person, and presale codes can be read by anyone who inspects the shared data. Strong enforcement needs a real server.</p></details>';
+  return '<div class="field" style="margin-top:14px"><label for="fe-slug">Short link name (optional)</label><input id="fe-slug" maxlength="30" autocomplete="off" placeholder="rooftop-night"><p class="fine slughint" id="slughint" style="margin:6px 0 0"></p></div>';
 }
 function hasExtras(ev){return !!(ev.slug||ev.perPerson||(ev.studentDomains&&ev.studentDomains.length)||ev.tiers.some(function(t){return t.student||t.saleStart||t.pass}))}
 
@@ -1837,7 +1818,7 @@ function optinHTML(o){
   var cur=optOf(o.id)||{},hosts=orderHosts(o),em=cur.email||o.email||lastEmail||"",kinds=cur.kinds||[];
   var hb=hosts.map(function(h){return '<label class="chk" for="oi-h-'+esc(h.id)+'"><input type="checkbox" id="oi-h-'+esc(h.id)+'" data-host="'+esc(h.id)+'"'+((cur.hosts||[]).indexOf(h.id)>-1?" checked":"")+'> Updates from '+esc(h.name)+' about their future events</label>'}).join("");
   return '<form class="panel" id="optform" data-o="'+esc(o.id)+'" style="margin-top:26px" novalidate><h2>'+ic("bell")+' Hear about more events <span style="color:var(--muted);font-weight:500;font-size:14px">(optional)</span></h2>'+
-    '<p class="fine" style="margin:0 0 12px">Tick a box to get a heads-up when something you might like comes up. Leave both boxes empty and we keep nothing. You can change your mind any time on the <a href="#my-updates">Update choices</a> page. This test version only collects choices: no emails or texts are sent yet.</p>'+
+    '<p class="fine" style="margin:0 0 12px">Tick a box to get a heads-up when something you might like comes up. Leave both boxes empty and we keep nothing. You can change your mind any time on the  page. This test version only collects choices: no emails or texts are sent yet.</p>'+
     '<div class="frow"><div class="field"><label for="oi-email">Email</label><input id="oi-email" type="email" autocomplete="email" value="'+esc(em)+'"></div><div class="field"><label for="oi-phone">Phone or WhatsApp</label><input id="oi-phone" type="tel" autocomplete="tel" placeholder="+234 ..." value="'+esc(cur.phone||"")+'"></div></div>'+
     '<p class="lab" style="margin:4px 0 4px">What are you into?</p><div class="kinds">'+OPT_KINDS.map(function(k){return '<label class="chk" for="oi-k-'+k+'"><input type="checkbox" id="oi-k-'+k+'" data-kind="'+k+'"'+(kinds.indexOf(k)>-1?" checked":"")+'> '+k+'</label>'}).join("")+'</div>'+
     '<div class="field"><label for="oi-city">Your city (optional)</label><input id="oi-city" maxlength="40" autocomplete="address-level2" placeholder="Lagos" value="'+esc(cur.city||"")+'"></div>'+
@@ -2000,7 +1981,7 @@ function hostList(){
       (function(){var w=wlOf(ev).filter(function(x){return x.status==="waiting"}).reduce(function(a,x){return a+x.qty},0);return w?'<div class="sumline"><span>Waitlist</span><b>'+w+' ticket'+(w===1?"":"s")+' wanted</b></div>':""})()+
       (ev.secret?'<div class="sumline"><span style="color:var(--muted)">Address reveals '+esc(revealTxt(ev))+'</span></div>':"")+
       (ev.secret&&ev.access==="invite"?'<div class="sumline"><span>Your code <b style="font-family:var(--mono);color:var(--lime);margin-left:6px">'+esc(sec(ev).orgCode||"")+'</b></span><button class="btn sm" data-act="copy" data-v="'+esc(sec(ev).orgCode||"")+'">Copy</button></div>':"")+
-      ''+anaHTML(ev)+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn sm" href="#e-'+esc(ev.id)+'">View page</a><a class="btn sm" href="#guests-'+esc(ev.id)+'">'+ic("users")+' Guests</a><button class="btn sm" data-act="shareopen" data-k="event" data-id="'+esc(ev.id)+'">'+ic("share")+' Share and QR</button>'+(ev.cancelled?"":'<a class="btn sm" href="#host-vote-new-'+esc(ev.id)+'">'+ic("heart")+' Add awards poll</a><a class="btn sm" href="#host-vendors-'+esc(ev.id)+'">'+ic("users")+' Vendor space'+(function(){var n=vaOf(ev.id).filter(function(a){return a.status==="pending"}).length;return n?" ("+n+" new)":""})()+'</a>')+(ev.cancelled?"":'<a class="btn sm" href="#host-edit-'+esc(ev.id)+'">Edit</a><a class="btn sm" href="#scan-'+esc(ev.id)+'">'+ic("check")+' Check-in</a><a class="btn sm" href="#host-staff-'+esc(ev.id)+'">'+ic("users")+' Door staff</a><button class="btn sm" data-act="hcancel" data-id="'+esc(ev.id)+'">Cancel event</button>')+'</div></div>';
+      ''+anaHTML(ev)+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a class="btn sm" href="#e-'+esc(ev.id)+'">View page</a><a class="btn sm" href="#guests-'+esc(ev.id)+'">'+ic("users")+' Guests</a><button class="btn sm" data-act="shareopen" data-k="event" data-id="'+esc(ev.id)+'">'+ic("share")+' Share and QR</button>'+(ev.cancelled?"":(ev.cat==="Pageantry"?'<a class="btn sm" href="#host-pageant-new-'+esc(ev.id)+'">'+ic("heart")+' Add pageant voting</a>':'<a class="btn sm" href="#host-vote-new-'+esc(ev.id)+'">'+ic("heart")+' Add voting</a>'))+(ev.cancelled?"":'<a class="btn sm" href="#host-edit-'+esc(ev.id)+'">Edit</a><a class="btn sm" href="#scan-'+esc(ev.id)+'">'+ic("check")+' Check-in</a><a class="btn sm" href="#host-staff-'+esc(ev.id)+'">'+ic("users")+' Door staff</a><button class="btn sm" data-act="hcancel" data-id="'+esc(ev.id)+'">Cancel event</button>')+'</div></div>';
   }).join("");
 }
 function loggedOrg(){return !!(st.org&&st.loggedIn)}
@@ -2022,10 +2003,10 @@ function viewHost(sub){
   else if(sub==="profile")viewRegister(true);
   else if(sub.indexOf("edit-")===0)viewHostForm(sub.slice(5));
   else if(sub.indexOf("staff-")===0)viewStaff(sub.slice(6));
-  else if(sub.indexOf("vendors-")===0)viewVendors(sub.slice(8));
   else if(sub==="vote-new")viewVoteForm("","awards");
   else if(sub.indexOf("vote-new-")===0){var ae=sub.slice(9);if(!vd||vd.id||vd.kind!=="awards"||vd.evId!==ae){vd=vdNew("awards");vd.evId=ae}viewVoteForm("","awards")}
   else if(sub==="pageant-new")viewVoteForm("","pageant");
+  else if(sub.indexOf("pageant-new-")===0){var pe=sub.slice(12);if(!vd||vd.id||vd.kind!=="pageant"||vd.evId!==pe){vd=vdNew("pageant");vd.evId=pe}viewVoteForm("","pageant")}
   else if(sub.indexOf("vote-")===0)viewVoteForm(sub.slice(5));
   else viewDash();
 }
@@ -2189,8 +2170,8 @@ function payoutHTML(o){
 function viewDash(){
   var o=st.org;syncHostPub();
   app.innerHTML='<div class="dash-head"><div><p class="eyebrow">Organizer</p><h1>'+esc(o.brand)+'</h1><p style="color:var(--muted);margin:6px 0 0">'+esc(o.name)+' · '+esc(o.email)+'</p>'+(o.bio?'<p style="max-width:60ch;margin:8px 0 0">'+esc(o.bio)+'</p>':'')+'</div>'+
-    '<div class="dash-btns"><a class="btn primary" href="#host-new">'+ic("plus")+' Create event</a><a class="btn" href="#host-pageant-new">'+ic("heart")+' Create pageant</a><a class="btn" href="#host-vote-new">'+ic("heart")+' Create awards poll</a><a class="btn" href="#vendors">'+ic("users")+' Find vendors</a><a class="btn" href="#host-profile">Edit profile</a><a class="btn" href="#by-'+esc((hostPubOf(me())||{slug:slugOf(o.brand)}).slug)+'">'+ic("users")+' Public page</a><button class="btn" data-act="copy" data-v="'+esc(byLink((hostPubOf(me())||{slug:slugOf(o.brand)}).slug))+'">'+ic("share")+' Copy page link</button><button class="btn" data-act="logout">Log out</button></div></div>'+
-    '<div class="stiles" id="hoststats">'+statsHTML()+'</div>'+staffPanel()+platformListHTML()+payoutHTML(o)+'<div id="payouts">'+payoutsHTML()+'</div>'+
+    '<div class="dash-btns"><a class="btn primary" href="#host-new">'+ic("plus")+' Create event</a><a class="btn" href="#host-profile">Edit profile</a><a class="btn" href="#by-'+esc((hostPubOf(me())||{slug:slugOf(o.brand)}).slug)+'">'+ic("users")+' Public page</a><button class="btn" data-act="copy" data-v="'+esc(byLink((hostPubOf(me())||{slug:slugOf(o.brand)}).slug))+'">'+ic("share")+' Copy page link</button><button class="btn" data-act="logout">Log out</button></div></div>'+
+    '<div class="stiles" id="hoststats">'+statsHTML()+'</div>'+staffPanel()+payoutHTML(o)+'<div id="payouts">'+payoutsHTML()+'</div>'+
     '<h2 style="font-size:20px;margin:28px 0 14px">Your events</h2><div class="hostgrid" id="hostlist">'+hostList()+'</div>'+
     '<h2 style="font-size:20px;margin:28px 0 14px">Your pageants</h2><div class="hostgrid" id="ctlist-pageant">'+ctHostList("pageant")+'</div>'+
     '<h2 style="font-size:20px;margin:28px 0 14px">Your awards and polls</h2><div class="hostgrid" id="ctlist-awards">'+ctHostList("awards")+'</div>';
@@ -2269,9 +2250,7 @@ function fillEdit(ev){
   }else sb.insertAdjacentHTML("beforebegin",'<p class="fine">An event can\'t be switched to secret after publishing.</p>');
   var pc=ev.imgPos||"center",rd=document.querySelector('input[name="fe-pos"][value="'+pc+'"]');if(rd)rd.checked=true;
   g("fe-refund").value=refundOf(ev).mode;g("fe-refnote").value=refundOf(ev).note;g("fe-refnote").hidden=refundOf(ev).mode!=="custom";
-  g("fe-slug").value=ev.slug||"";g("fe-pp").value=ev.perPerson||"";g("fe-sd").value=(ev.studentDomains||[]).join(", ");
-  for(var x=1;x<=3;x++){var tx=TR(ev,"t"+x);if(tx){g("ft-s"+x).checked=!!tx.student;g("ft-ss"+x).value=tx.saleStart||"";g("ft-pw"+x).value=tx.pass||""}}
-  if(typeof ev.lat==="number"){formGeo={lat:ev.lat,lng:ev.lng,key:ev.geoKey||"",label:"saved location"};g("geostat").textContent="A map location is saved. Tap Find this place to update it."}
+  g("fe-slug").value=ev.slug||"";
   paintImg();
   var ps=document.querySelectorAll("#hostform .fine");
 }
@@ -2295,10 +2274,7 @@ function createEvent(){
       if(isNaN(cp)||cp<1){err="Set a capacity of at least 1 for "+n+".";break}
       if(cp<sales){err="The capacity for "+n+" can't be lower than the "+sales+" ticket"+(sales===1?"":"s")+" already sold.";break}
       pr=Math.round(pr*100)/100;
-      var stu=g("ft-s"+i).checked,ssv=g("ft-ss"+i).value,pwv=(g("ft-pw"+i).value||"").trim().toUpperCase();
-      if(ssv&&(isNaN(new Date(ssv).getTime())||new Date(ssv).getTime()>=start.getTime())){err="The on-sale time for "+n+" must be before the event starts.";break}
-      if(pwv&&!/^[A-Z0-9-]{3,20}$/.test(pwv)){err="Presale codes use 3 to 20 letters, numbers or dashes.";break}
-      tiers.push({id:"t"+i,name:n,price:pr,cap:cp,sold:ex?ex.sold:0,student:stu,saleStart:ssv||"",pass:pwv,note:pr===0?"Free ticket":(ex&&ex.note&&ex.note!=="Free ticket"?ex.note:"")});
+            tiers.push({id:"t"+i,name:n,price:pr,cap:cp,sold:ex?ex.sold:0,note:pr===0?"Free ticket":(ex&&ex.note&&ex.note!=="Free ticket"?ex.note:"")});
     }
     if(!err&&base){for(var j=1;j<=3;j++){var ex2=TR(base,"t"+j);if(ex2&&!g("ft-n"+j).value.trim()&&ex2.sold+boughtQty(base.id,ex2.id)>0){err="You can't remove "+ex2.name+" because tickets have been sold. Refund them first or keep this ticket type.";break}}}
     if(!err&&!tiers.length)err="Add at least one ticket type.";
@@ -2322,10 +2298,8 @@ function createEvent(){
     }
   }
   if(!err&&g("fe-refund").value==="custom"&&!g("fe-refnote").value.trim())err="Write your refund policy, or pick one of the standard options.";
-  var sc={ok:true,v:""},pp=0,sdom=null;
+  var sc={ok:true,v:""};
   if(!err){sc=slugCheck(g("fe-slug").value,base?base.id:"");if(!sc.ok)err=sc.msg}
-  if(!err){var ppv=g("fe-pp").value.trim();pp=ppv?parseInt(ppv,10):0;if(isNaN(pp)||pp<0||pp>50)err="Tickets per person must be a number from 1 to 50, or empty for no limit."}
-  if(!err&&tiers.some(function(t){return t.student})){var sdr=g("fe-sd").value.trim();if(sdr){var sdp=sdr.toLowerCase().split(/[\s,;]+/).filter(Boolean).map(function(x){return x.charAt(0)==="."?x:"."+x});if(sdp.some(function(x){return !/^\.[a-z0-9-]+(\.[a-z0-9-]+)*$/.test(x)}))err="School email endings look like .edu or .ac.uk.";else sdom=sdp}}
   var address="",reveal="",access="open",code="",icap=2;
   if(!err&&secret){
     address=g("fe-addr").value.trim();reveal=g("fe-reveal").value;
@@ -2342,7 +2316,7 @@ function createEvent(){
   }
   if(err){g("herr").textContent=err;return}
   var fields={title:title,cat:cat,emo:CATEMO[cat],date:date,venue:secret?"Secret location":venue,area:area,age:age,c:CATCOL[cat],
-    promos:promos,refund:{mode:g("fe-refund").value,note:g("fe-refund").value==="custom"?g("fe-refnote").value.trim():""},slug:sc.v,perPerson:pp,studentDomains:sdom||[],blurb:blurb||"Hosted on Doorlist.",sched:[[start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),"Doors open"]],tiers:tiers};
+    promos:promos,refund:{mode:g("fe-refund").value,note:g("fe-refund").value==="custom"?g("fe-refnote").value.trim():""},slug:sc.v,blurb:blurb||"Hosted on Doorlist.",sched:[[start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),"Doors open"]],tiers:tiers};
   var ev=base?Object.assign({},base,fields):Object.assign({id:"h-"+Date.now().toString(36),hosted:true,host:me(),hostName:(st.org&&st.org.brand)||"",created:Date.now()},fields);
   var secrets=null;
   if(base){
@@ -2351,8 +2325,7 @@ function createEvent(){
     if(imgRemoved&&!pendingImg){delete ev.img;delete ev.imgData;delete ev.imgPos}
   }else if(secret){ev.secret=true;ev.reveal=reveal;ev.access=access;secrets={id:ev.id,address:address};if(access==="invite"){secrets.orgCode=code;ev.inviteCap=icap}}
   if(pendingImg||(base&&imgSrc(ev))){var pc=document.querySelector('input[name="fe-pos"]:checked');ev.imgPos=pc?pc.value:"center"}
-  var sb2=document.querySelector("#hostform button[type=submit]");if(sb2)sb2.disabled=true;
-  resolveGeo(ev,secret,venue,area).then(function(){publishEvent(ev,secrets,!!base,oldImg||"")},function(){publishEvent(ev,secrets,!!base,oldImg||"")});
+  publishEvent(ev,secrets,!!base,oldImg||"");
 }
 async function publishEvent(ev,secrets,isEdit,oldImg){
   var herr=document.getElementById("herr"),btn=document.querySelector("#hostform button[type=submit]");
@@ -2384,7 +2357,9 @@ async function publishEvent(ev,secrets,isEdit,oldImg){
   if(secrets)st.secrets[ev.id]=secrets;
   clearImg();
   if(!save()&&ev.imgData){delete ev.imgData;save();toast((isEdit?"Event updated":"Event published")+" without the image: this device is out of storage.")}else toast(isEdit?"Event updated":"Event published");
-  if(location.hash==="#host")render();else location.hash="host";
+  if(!isEdit&&ev.cat==="Pageantry"){vd=null;toast("Event published. Now set up the pageant voting.");location.hash="host-pageant-new-"+ev.id}
+  else if(!isEdit&&ev.cat==="Award nights"){vd=null;toast("Event published. Now set up the awards voting.");location.hash="host-vote-new-"+ev.id}
+  else if(location.hash==="#host")render();else location.hash="host";
 }
 
 /* ---- guest list ---- */
@@ -2416,10 +2391,10 @@ function guestsBody(ev){
       return '<tr class="'+(r.status==="refunded"?"rf":"")+'"><td><b>'+esc(r.name)+'</b>'+(r.xfer?' <span class="pill ok" title="Transferred from '+esc(r.from)+'">Transferred</span>':'')+(r.stu?' <span class="pill in">Student ID</span>':'')+(r.door?' <span class="pill ok">Door cash</span>':'')+'</td><td>'+esc(r.tier)+'</td><td>'+(r.price?money(r.price):"Free")+'</td><td><span class="pill '+sl[1]+'">'+sl[0]+'</span></td><td class="mono">'+esc(r.code)+'</td><td>'+(r.when?esc(dtTxt(r.when)):"")+'</td>'+(ev.secret&&ev.access==="invite"?'<td class="mono">'+esc(r.ref)+'</td>':'')+
         '<td>'+(r.status==="valid"?'<button class="btn sm" data-act="hrefund" data-c="'+esc(r.code)+'">Refund</button>':"")+'</td></tr>'}).join("")+'</tbody></table></div>':
     '<div class="empty" style="margin-top:14px">'+ic("ticket")+' No tickets sold for this event yet.</div>';
-  return '<div class="stiles">'+tile(s.n,"Tickets sold","ticket")+tile(money(s.rev),"Revenue","bolt")+tile(inn,"Checked in","check")+tile(rf,"Refunded","x")+(doorOf(ev).n?tile(money(doorOf(ev).cash),"Door cash ("+doorOf(ev).n+")","ticket"):"")+'</div>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="csv">'+ic("download")+' Download spreadsheet</button><button class="btn" data-act="printlist">Print guest list</button><button class="btn" data-act="printsign">Print door sign</button>'+
+  return '<div class="stiles">'+tile(s.n,"Tickets sold","ticket")+tile(money(s.rev),"Revenue","bolt")+tile(inn,"Checked in","check")+tile(rf,"Refunded","x")+'</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="csv">'+ic("download")+' Download spreadsheet</button>'+
     (ev.cancelled&&valid?'<button class="btn" data-act="hrefundall">Refund all '+valid+' ticket'+(valid===1?"":"s")+'</button>':"")+'</div>'+
-    doorHTML(ev)+'<p class="fine">Refunds only update the ticket and put the spot back on sale. Test mode: no money moves. Guest emails are not stored on the shared list.</p>'+tbl+optinHostHTML(ev)+promoHostHTML(ev)+wlHostHTML(ev)+updatesHostHTML(ev);
+    '<p class="fine">Refunds only update the ticket and put the spot back on sale. Test mode: no money moves. Guest emails are not stored on the shared list.</p>'+tbl+promoHostHTML(ev)+wlHostHTML(ev)+updatesHostHTML(ev);
 }
 function viewGuests(id){
   var ev=EV(id),head='<a class="back" href="#host">'+ic("back")+' Dashboard</a>';
@@ -2441,22 +2416,14 @@ var FAQ=[
   ["Can I cancel or get a refund?","Open My tickets and cancel a ticket that has not been used. The host can also refund tickets, and if an event is cancelled the host refunds everyone. In test mode no real money moves."],
   ["Can I send my ticket to a friend?","Yes. Tap Send on the ticket, give your friend the one-time transfer code, and they claim it on the Claim page. Your old ticket stops working."],
   ["The event is sold out. What now?","Join the waitlist. If a spot opens up, the host can let you know."],
-  ["How do I find events near me?","On the Events page tap Near me and allow your location, or type your city. Pick how far you want to look (5, 10, 25 or 50 km) and choose Nearest first. Tonight and This weekend narrow the list by date."],
-  ["Can I put my ticket in my phone's wallet?","Tap Save ticket image on your ticket to save a picture with the QR code, then keep it in your photos or wallet app. Official Apple and Google Wallet passes need a signing certificate and a server, so they are not available yet."],
-  ["What are student tickets?","Some events have tickets only for students. Use your school email at checkout (for example one ending .edu or .ac.uk) and bring your student ID to the door."],
-  ["What is a presale code?","Some tickets go on sale early or stay hidden until you enter a code from the host. Type it on the event page next to the ticket."],
-  ["Who gets my email or phone number?","Nobody, unless you tick a box on your confirmation page. One box is for Doorlist updates about similar events and one is for the host of that event. Hosts only see people who ticked their box. Remove yourself any time from the Update choices link in the footer."]]],
+  ["Can I put my ticket in my phone's wallet?","Tap Save ticket image on your ticket to save a picture with the QR code, then keep it in your photos or wallet app. Official Apple and Google Wallet passes need a signing certificate and a server, so they are not available yet."]]],
  ["Voting, awards and pageants",[
   ["How does voting work?","Open an awards poll or a pageant, pick who you want to support and tap Vote. Many events give everyone free votes each day. You can also buy vote bundles. Counts may be hidden until voting closes, depending on the host."],
-  ["How do I list my business as a vendor?","Open Vendors, choose Register as a vendor and add your name, what you do, contact details and photos of your past work. Your profile is public. When an event opens vendor spaces, you can apply with your profile in one tap."],
-  ["How do I get a vendor spot at an event?","If the host opened a vendor space, the event page lists its categories with spots left. Tap Apply, or Pay to get a spot straight away, and fill in your business name and contact. Check the event page to see if you were approved."],
   ["Why can't I vote in an event's poll?","Some awards polls are attached to an event and only let ticket holders vote. Buy a ticket for that event and the Vote buttons appear."],
   ["Do I need an account to vote?","No. Votes are tied to this device. Clearing your browser data can reset your free daily votes, which is one reason a real server is needed before launch."],
   ["Can I share someone I want to support?","Yes. Tap Share on a nominee or contestant. The link opens their spotlight with a Vote button."],
   ["What are pageant rounds and judges?","Some pageants have rounds. The host closes each round and the top contestants go through. Votes start from zero each round. If there are judges, their scores count for a share of the main title."]]],
  ["For hosts",[
-  ["How do I find vendors for my event?","Open Vendors in the top menu. Search by name or city, or filter by what they do, like photographer, caterer, DJ or generator rental. Tap Save to build a shortlist, and open a profile to see photos of their work and copy their contact details."],
-  ["How do vendor spaces work?","Open Vendor space on an event in your dashboard. Add categories like Food or Drinks with a number of spots and an optional fee. Choose approval mode, where vendors apply free and you approve each one, or pay mode, where any vendor who pays gets a spot straight away. A category closes when it is full. Paid fees count toward your payouts."],
   ["How do I run an awards poll or a pageant?","On your dashboard choose Create awards poll or Create pageant. Add nominees or contestants with photos, set when voting opens and closes, choose free votes and vote bundles, and publish. Share the link from your dashboard."],
   ["How do I use rounds and judges?","In the pageant form list how many contestants stay after each round, like 10, 5, and add judge names. Each judge gets a code to enter on the pageant page. Close each round yourself from the contest page."],
   ["Do paid votes count as earnings?","Yes. Paid votes are added to your payouts. You can withdraw up to half before voting closes and the rest after it closes."],
@@ -2465,10 +2432,7 @@ var FAQ=[
   ["How does check-in work?","Open Check-in, pick your event, and type or scan each ticket code. Every check-in is shared, so a ticket cannot be used twice. Give helpers their own door staff codes so they can check guests in without seeing your sales."],
   ["How do referral and promo codes work?","For invite-only events, share your event's code with the people you invite. Promo codes are discounts you create on the event form."],
   ["How do I refund someone?","Open Guests for the event and refund a single ticket or everyone. The spot goes back on sale."],
-  ["How do short links and QR codes work?","When you create an event, pageant or poll, you can pick a short link name. Tap Share and QR on your dashboard to copy the link, share it on WhatsApp or download a QR image for flyers."],
-  ["Can I limit tickets, run presales or sell at the door?","Yes. Under More options on the event form you can set tickets per person, student-only tickets, a presale code and a start time for each ticket type. On the guest list you can record cash sales at the door: they count toward capacity but not toward your payout."],
-  ["Can I print a guest list or a door sign?","Open Guests for the event and use Print guest list or Print door sign. The sign has a QR code for your event page."],
-  ["How do I reach guests who want updates?","Guests can tick a box for your updates after they buy. The guest list shows those who did, with a copy button and a download. Doorlist can't send emails or texts in this test version, so use your own email or WhatsApp."]]]
+  ["How do short links and QR codes work?","When you create an event, pageant or poll, you can pick a short link name. Tap Share and QR on your dashboard to copy the link, share it on WhatsApp or download a QR image for flyers."]]]
 ];
 function viewHelp(){
   app.innerHTML='<p class="eyebrow">Help</p><h1 style="font-size:clamp(28px,6vw,48px);font-weight:900;margin:0 0 8px">Questions and answers</h1><p style="color:var(--muted);margin:0 0 20px;max-width:60ch">Quick answers for guests and hosts. Still stuck? <a href="#report">Report a problem</a>.</p><div class="doc faq">'+
@@ -2887,7 +2851,7 @@ function vdBuild(){
   }
   var sc=slugCheck(d.slug,d.id||"");if(!sc.ok)return E("Short link: "+sc.msg);
   var evId="",voters="anyone";
-  if(!pg&&d.evId){var aev=EV(d.evId);if(!aev||!aev.hosted||!mineE(aev))return E("Choose one of your own events to attach this poll to, or choose “No event”.");evId=aev.id;voters=d.voters==="anyone"?"anyone":"tickets"}
+  if(d.evId){var aev=EV(d.evId);if(!aev||!aev.hosted||!mineE(aev))return E("Choose one of your own events to attach this to, or choose “No event”.");evId=aev.id;if(!pg)voters=d.voters==="anyone"?"anyone":"tickets"}
   var doc={id:d.id||ctNid("c"),host:me(),slug:sc.v,evId:evId,voters:voters,hostName:st.org.brand,kind:d.kind,title:title,tagline:d.tagline.trim(),desc:d.desc.trim(),open:d.open,close:d.close,show:d.show,freeOn:!!d.freeOn,freePer:d.freeOn?freePer:0,bundles:bundles,categories:cats,nominees:noms,keeps:keeps,judges:judges,judgeW:jw,round:Math.min(old0&&old0.round||0,keeps.length),created:d.created||Date.now(),img:d.cover.img,imgData:d.cover.imgData};
   return{doc:doc,cover:d.cover};
 }

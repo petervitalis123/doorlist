@@ -1,6 +1,6 @@
 # Doorlist
 
-Party and event ticketing prototype: events, pageantry, voting, vendors.
+Party and event ticketing prototype: parties, shows, pageantry and award nights, with ticket sales, door check-in and voting.
 One self-contained file: `index.html`. No build step.
 
 Test mode only. No real payments are taken. On a normal host the data stays in each
@@ -17,10 +17,8 @@ Short links such as `yoursite.com/miss-campus` work because `render.yaml` rewrit
 rule in the Render dashboard (Redirects/Rewrites): source `/*`, destination `/index.html`, action Rewrite.
 
 ## What this test version cannot do yet
-- It cannot send email, text or WhatsApp messages. Update sign-ups are collected only.
-- Student, presale, per-person limits and door sales are checked in the visitor's browser. Real
-  enforcement needs a server.
-- Events and sign-ups live in each visitor's own browser here, so a link opens correctly only on the
+- Events and votes live in each visitor's own browser here, so a link opens correctly only on the
   device that created the event until a shared database is added.
-- Apple and Google Wallet passes need signing certificates and a server. "Save ticket image" is the stand-in.
-- The sign-up wording needs legal review (for example NDPR in Nigeria, GDPR in the UK and EU).
+- Ticket rules (vote limits, check-in) are checked in the visitor's browser. Real enforcement needs a server.
+- No real payments or payouts: everything is in test mode.
+- The terms, privacy and refund pages are placeholders and need legal review.
